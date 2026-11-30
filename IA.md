@@ -18,6 +18,7 @@ Claude (chat de Anthropic)
 - Rediseño visual de la pestaña Regiones: HTML (`tab2.page.html`) y estilos (`tab2.page.scss`) con encabezado, pestañas redondeadas, contador y lista con flechas. Claude me lo dio y yo lo tipeé.
 - Pantalla de detalle del país con `ion-modal` en `tab2.page.ts` y `tab2.page.html`. Claude me lo dio y yo lo tipeé.
 - Rediseño visual de la pestaña Regiones: HTML (`tab2.page.html`) y estilos (`tab2.page.scss`) con encabezado, pestañas redondeadas, contador y lista con flechas. Claude me lo dio y yo lo tipeé.
+- Pasos para preparar el proyecto para Android (`ionic build` e `ionic capacitor add android`). Claude me guió y yo ejecuté los comandos.
 
 ## Qué escribí, modifiqué o corregí yo
 - Agregué `countriesUrl` en `environment.ts` y `environment.prod.ts` (la explicación de qué es environments fue de Claude, el código lo escribí yo).
@@ -38,3 +39,5 @@ Claude (chat de Anthropic)
 - Noté que la flecha de cada país no hacía nada y pedí que abriera el detalle.
 - Pedí achicar la bandera del detalle.
 - Rediseño de la pestaña Comparar (`tab3.page.html` y `tab3.page.scss`) con dos columnas lado a lado. Claude me lo dio y yo lo tipeé.
+- Saqué las capturas de pantalla de las tres pestañas y las agregué al README.
+- Ejecuté `npm run build` y comprobé que el proyecto compila sin errores.
