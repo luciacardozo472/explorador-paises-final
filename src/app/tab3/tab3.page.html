@@ -1,10 +1,10 @@
-<ion-header>
+<ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-title>Comparar</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="contenido">
   <div *ngIf="cargando" class="ion-text-center ion-padding">
     <ion-spinner name="crescent"></ion-spinner>
   </div>
@@ -14,10 +14,12 @@
   </ion-item>
 
   <ng-container *ngIf="!cargando && !error">
-    <ion-item>
+    <div class="selectores">
       <ion-select
+        class="selector"
         label="Primer país"
         labelPlacement="stacked"
+        fill="outline"
         placeholder="Elegí un país"
         interface="modal"
         [value]="codigoA"
@@ -27,12 +29,12 @@
           {{ pais.name.common }}
         </ion-select-option>
       </ion-select>
-    </ion-item>
 
-    <ion-item>
       <ion-select
+        class="selector"
         label="Segundo país"
         labelPlacement="stacked"
+        fill="outline"
         placeholder="Elegí un país"
         interface="modal"
         [value]="codigoB"
@@ -42,28 +44,77 @@
           {{ pais.name.common }}
         </ion-select-option>
       </ion-select>
-    </ion-item>
+    </div>
 
-    <ion-item *ngIf="!paisA && !paisB" lines="none">
-      <ion-label>Elegí dos países para compararlos.</ion-label>
-    </ion-item>
+    <p *ngIf="!paisA && !paisB" class="aviso">Elegí dos países para compararlos.</p>
 
-    <ng-container *ngFor="let pais of [paisA, paisB]">
-      <ion-card *ngIf="pais">
-        <img [src]="'https://flagcdn.com/w320/' + pais.cca2.toLowerCase() + '.png'" [alt]="pais.name.common" />
-        <ion-card-header>
-          <ion-card-title>{{ pais.name.common }}</ion-card-title>
-          <ion-card-subtitle>{{ pais.region }} · {{ pais.subregion }}</ion-card-subtitle>
-        </ion-card-header>
-        <ion-card-content>
-          <p><strong>Capital:</strong> {{ pais.capital?.[0] }}</p>
-          <p><strong>Superficie:</strong> {{ pais.area | number }} km²</p>
-          <p><strong>Idiomas:</strong> {{ idiomas(pais) }}</p>
-          <p><strong>Monedas:</strong> {{ monedas(pais) }}</p>
-          <p><strong>Países limítrofes:</strong> {{ pais.borders?.length || 0 }}</p>
-          <p><strong>Salida al mar:</strong> {{ pais.landlocked ? 'No' : 'Sí' }}</p>
-        </ion-card-content>
-      </ion-card>
-    </ng-container>
+    <ion-card *ngIf="paisA || paisB" class="comparacion">
+      <div class="fila encabezados">
+        <div>
+          <img *ngIf="paisA" class="bandera" [src]="'https://flagcdn.com/w160/' + paisA.cca2.toLowerCase() + '.png'" [alt]="paisA.name.common" />
+          <h2>{{ paisA ? paisA.name.common : '—' }}</h2>
+        </div>
+        <div>
+          <img *ngIf="paisB" class="bandera" [src]="'https://flagcdn.com/w160/' + paisB.cca2.toLowerCase() + '.png'" [alt]="paisB.name.common" />
+          <h2>{{ paisB ? paisB.name.common : '—' }}</h2>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Capital</p>
+        <div class="fila">
+          <span>{{ paisA ? (paisA.capital?.[0] || 'Sin datos') : '—' }}</span>
+          <span>{{ paisB ? (paisB.capital?.[0] || 'Sin datos') : '—' }}</span>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Región</p>
+        <div class="fila">
+          <span>{{ paisA ? paisA.region : '—' }}</span>
+          <span>{{ paisB ? paisB.region : '—' }}</span>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Superficie</p>
+        <div class="fila">
+          <span [class.mayor]="paisA && paisB && paisA.area > paisB.area">{{ paisA ? (paisA.area | number) + ' km²' : '—' }}</span>
+          <span [class.mayor]="paisA && paisB && paisB.area > paisA.area">{{ paisB ? (paisB.area | number) + ' km²' : '—' }}</span>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Idiomas</p>
+        <div class="fila">
+          <span>{{ paisA ? idiomas(paisA) : '—' }}</span>
+          <span>{{ paisB ? idiomas(paisB) : '—' }}</span>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Monedas</p>
+        <div class="fila">
+          <span>{{ paisA ? monedas(paisA) : '—' }}</span>
+          <span>{{ paisB ? monedas(paisB) : '—' }}</span>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Países limítrofes</p>
+        <div class="fila">
+          <span>{{ paisA ? (paisA.borders?.length || 0) : '—' }}</span>
+          <span>{{ paisB ? (paisB.borders?.length || 0) : '—' }}</span>
+        </div>
+      </div>
+
+      <div class="dato">
+        <p class="etiqueta">Salida al mar</p>
+        <div class="fila">
+          <span>{{ paisA ? (paisA.landlocked ? 'No' : 'Sí') : '—' }}</span>
+          <span>{{ paisB ? (paisB.landlocked ? 'No' : 'Sí') : '—' }}</span>
+        </div>
+      </div>
+    </ion-card>
   </ng-container>
 </ion-content>
