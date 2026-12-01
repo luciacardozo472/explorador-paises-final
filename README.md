@@ -18,7 +18,7 @@ Las imágenes de las banderas se cargan desde [flagcdn.com](https://flagcdn.com)
 
 - **Países:** lista completa con bandera, nombre y capital, y un buscador por nombre. Muestra un indicador de carga y un mensaje de error si falla la lectura de los datos.
 - **Regiones:** botones para elegir el continente (África, América, Asia, Europa u Oceanía), contador de países de la región y lista de sus países. Al tocar un país se abre una ventana con su información detallada.
-- **Comparar:** dos desplegables para elegir países y una tarjeta por cada uno con capital, región, superficie, idiomas, monedas, países limítrofes y si tiene salida al mar.
+- **Comparar:** dos desplegables para elegir países y una tarjeta con dos columnas que muestra, lado a lado, capital, región, superficie, idiomas, monedas, países limítrofes y si tiene salida al mar.
 
 ## Componentes de Ionic utilizados
 
@@ -55,3 +55,16 @@ La app se abre en el navegador, normalmente en `http://localhost:8100`.
 
 ### Comparar
 ![Pestaña Comparar](capturas/comparar.png)
+
+## Capturas en Android
+
+La app instalada en un celular Android a partir del APK de debug.
+
+### Países
+![Países en Android](capturas/android-paises.jpeg)
+
+### Regiones
+![Regiones en Android](capturas/android-regiones.jpeg)
+
+### Comparar
+![Comparar en Android](capturas/android-comparar.jpeg)
